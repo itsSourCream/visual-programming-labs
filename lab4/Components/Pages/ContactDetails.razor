@@ -1,0 +1,15 @@
+@page "/items/{Id:int}"
+@using StockInventory
+@inject IDirectoryService Directory
+<h1>Карточка записи</h1>
+@if (item is null) { <p>Запись не найдена.</p> }
+else
+{
+    <dl><dt>Наименование</dt><dd>@item.Name</dd><dt>Категория</dt><dd>@item.Category</dd><dt>Цена</dt><dd>@item.Price</dd><dt>Количество</dt><dd>@item.Quantity</dd></dl>
+}
+<a href="/items">К списку</a>
+@code {
+    [Parameter] public int Id { get; set; }
+    private StockItem? item;
+    protected override void OnParametersSet() => item = Directory.Snapshot().FirstOrDefault(contact => contact.Id == Id);
+}

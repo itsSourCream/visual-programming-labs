@@ -1,0 +1,70 @@
+﻿<Window x:Class="WpfApp.View.WindowNewEmployee"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp.View"
+        mc:Ignorable="d"
+        Language="ru-RU" Title="Новый сотрудник" Height="300" Width="300" Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="TextBoxDate" TargetType="TextBox">
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="Visibility" Value="Hidden"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Код:" Margin="10,10,5,10"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <TextBox x:Name="TbId" Grid.Row="0" Grid.Column="1" Text="{Binding Id}"
+                 IsEnabled="False" Width="50" Height="20" Margin="5,10,10,10"
+                 HorizontalAlignment="Left"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Должность:" Margin="10,10,5,10"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <ComboBox x:Name="CbRole" SelectedValuePath="Id" SelectedValue="{Binding RoleId, Mode=TwoWay}" Grid.Row="1" Grid.Column="1" DisplayMemberPath="NameRole"
+                  Width="130" Margin="5,10,10,10" HorizontalAlignment="Left"/>
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="Фамилия:" Margin="10,10,5,10"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <TextBox x:Name="TbLastName" Grid.Row="2" Grid.Column="1"
+                 Text="{Binding LastName, UpdateSourceTrigger=PropertyChanged}"
+                 Width="130" Height="20" Margin="5,10,10,10" HorizontalAlignment="Left"/>
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="Имя:" Margin="10,10,5,10"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <TextBox x:Name="TbFirstName" Grid.Row="3" Grid.Column="1"
+                 Text="{Binding FirstName, UpdateSourceTrigger=PropertyChanged}"
+                 Width="130" Height="20" Margin="5,10,10,10" HorizontalAlignment="Left"/>
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="Дата рождения:" Margin="10,10,5,10"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <TextBox x:Name="tbBirthday" Style="{StaticResource TextBoxDate}"
+                 Text="{Binding Birthday, StringFormat=dd.MM.yyyy}" IsReadOnly="True"
+                 Grid.Row="4" Grid.Column="1" Height="20" Width="130"
+                 Margin="5,8,0,7" HorizontalAlignment="Left" VerticalAlignment="Center"
+                 PreviewGotKeyboardFocus="tbBirthday_PreviewGotKeyboardFocus"
+                 IsVisibleChanged="tbBirthday_IsVisibleChanged"/>
+        <DatePicker x:Name="ClBirthday" Visibility="Hidden" Grid.Row="4" Grid.Column="1"
+                    SelectedDate="{Binding Birthday, ConverterCulture=ru-RU, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                    Width="130" Margin="5,8,0,7" HorizontalAlignment="Left" VerticalAlignment="Center"
+                    LostKeyboardFocus="ClBirthday_LostKeyboardFocus"/>
+        <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Button x:Name="BtSave" Content="Сохранить" Height="25" Margin="5,10,10,10"
+                    IsDefault="True" Click="BtSave_Click"/>
+            <Button x:Name="BtCancel" Content="Отменить" Height="25" Margin="5,10,10,10"
+                    IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

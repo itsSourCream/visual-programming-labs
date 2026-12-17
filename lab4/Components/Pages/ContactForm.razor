@@ -1,0 +1,32 @@
+@page "/items/add"
+@page "/items/edit/{Id:int}"
+@rendermode InteractiveServer
+@using StockInventory
+@inject IDirectoryService Directory
+@inject NavigationManager Navigation
+<h1>@(Id is null ? "Новая запись" : "Редактирование записи")</h1>
+@if (item is null) { <p>Запись не найдена.</p> }
+else
+{
+    <EditForm Model="item" OnValidSubmit="Save" FormName="contact">
+        <DataAnnotationsValidator />
+        <p><label>Наименование <InputText @bind-Value="item.Name" /></label><ValidationMessage For="() => item.Name" /></p>
+        <p><label>Категория <InputText @bind-Value="item.Category" /></label><ValidationMessage For="() => item.Category" /></p>
+        <p><label>Цена <InputNumber @bind-Value="item.Price" /></label><ValidationMessage For="() => item.Price" /></p>
+        <p><label>Количество <InputNumber @bind-Value="item.Quantity" /></label><ValidationMessage For="() => item.Quantity" /></p>
+        <button type="submit">Сохранить</button>
+    </EditForm>
+}
+<a href="/items">К списку</a>
+@code {
+    [Parameter] public int? Id { get; set; }
+    private StockItem? item;
+    protected override void OnParametersSet() =>
+        item = Id is null ? new StockItem() : Directory.Snapshot().FirstOrDefault(contact => contact.Id == Id);
+    private void Save()
+    {
+        if (item is null) return;
+        Directory.Save(item);
+        Navigation.NavigateTo("/items");
+    }
+}

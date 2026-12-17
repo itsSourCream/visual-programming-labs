@@ -1,0 +1,30 @@
+﻿[
+  {
+    "Id": 1,
+    "RoleId": 1,
+    "FirstName": "Андрей",
+    "LastName": "Мельников",
+    "Birthday": "14.06.1985"
+  },
+  {
+    "Id": 2,
+    "RoleId": 2,
+    "FirstName": "Анна",
+    "LastName": "Крылова",
+    "Birthday": "03.11.1990"
+  },
+  {
+    "Id": 3,
+    "RoleId": 3,
+    "FirstName": "Павел",
+    "LastName": "Соколов",
+    "Birthday": "27.01.1994"
+  },
+  {
+    "Id": 4,
+    "RoleId": 3,
+    "FirstName": "Дарья",
+    "LastName": "Романова",
+    "Birthday": "19.08.1996"
+  }
+]

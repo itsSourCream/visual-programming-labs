@@ -1,0 +1,37 @@
+﻿<Window x:Class="WpfApp.View.WindowNewRole"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp.View"
+        mc:Ignorable="d"
+        Title="Новая должность" Height="180" Width="260">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="Код:" Margin="10,10,5,10"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <TextBox x:Name="TbId" Grid.Row="0" Grid.Column="1" Text="{Binding Id}"
+                 IsEnabled="False" Width="50" Height="20" Margin="5,10,10,10"
+                 HorizontalAlignment="Left"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="Должность:" Margin="10,10,5,10"
+                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        <TextBox x:Name="TbNameRole" Grid.Row="1" Grid.Column="1"
+                 Text="{Binding NameRole, UpdateSourceTrigger=PropertyChanged}"
+                 Width="130" Height="20" Margin="5,10,10,10" HorizontalAlignment="Left"/>
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Orientation="Horizontal"
+                    HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <Button x:Name="BtSave" Content="Сохранить" Height="25" Margin="5,10,10,10"
+                    IsDefault="True" Click="BtSave_Click"/>
+            <Button x:Name="BtCancel" Content="Отменить" Height="25" Margin="5,10,10,10"
+                    IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
